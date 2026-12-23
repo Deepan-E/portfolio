@@ -1,4 +1,4 @@
-# Deepan E — Portfolio V3 / Visual Upgrade
+# Deepan E — Portfolio
 
 A more polished, visually rich portfolio with a custom cybersecurity radar illustration and project-specific artwork.
 
@@ -15,9 +15,3 @@ A more polished, visually rich portfolio with a custom cybersecurity radar illus
 - `style.css` — theme, responsive layout, custom visuals and animation
 - `script.js` — menu, reveal effects, pointer glow
 - `resume.pdf` — résumé copy, when included
-
-## Deploy separately
-Extract the ZIP and drag the folder into https://app.netlify.com/drop. The Netlify site is independent of your GitHub repository and GitHub Pages portfolio.
-
-## Check before publishing
-Project links currently go to the GitHub profile because specific repository URLs were not provided. Replace those links with individual repositories when available; check project details and dates before sharing publicly.
