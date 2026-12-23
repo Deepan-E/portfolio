@@ -1,358 +1,212 @@
+/* DEEPAN E - portfolio interactions */
+const $ = id => document.getElementById(id);
+const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* =========================================
-   DEEPAN E - PORTFOLIO INTERACTIONS
-   ========================================= */
-
-
-/* ===== BINARY RAINFALL BACKGROUND ===== */
-
-const canvas = document.getElementById("matrix");
+/* ===== NETWORK BACKGROUND: nodes, links and travelling packets ===== */
+const canvas = $("network");
 const ctx = canvas.getContext("2d");
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const REACH = 150;
+let width, height, nodes = [], packets = [], mouse = null;
 
-/* Rain settings: change these to tune the look. */
-const FONT_SIZE = 16;
-const COLUMN_GAP = 20;
-const SPEED = [190, 380];      /* pixels per second */
-const TRAIL = [8, 20];         /* digits per stream */
-const CHANGE_CHANCE = 0.35;    /* how often each digit flips */
-
-let width = 0;
-let height = 0;
-let drops = [];
-
-const random = (min, max) => min + Math.random() * (max - min);
-const bit = () => (Math.random() > 0.5 ? "1" : "0");
-
-function newDrop(column, firstRun) {
-    return {
-        column,
-        y: random(-height, firstRun ? height : 0),
-        speed: random(...SPEED),
-        chars: Array.from({ length: Math.round(random(...TRAIL)) }, bit)
-    };
-}
-
-function resizeCanvas() {
+function setup() {
     const ratio = Math.min(window.devicePixelRatio || 1, 2);
     width = window.innerWidth;
     height = window.innerHeight;
     canvas.width = width * ratio;
     canvas.height = height * ratio;
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    drops = Array.from(
-        { length: Math.ceil(width / COLUMN_GAP) },
-        (_, column) => newDrop(column, true)
-    );
-    drawRain(0);
+    nodes = Array.from({ length: Math.min(90, Math.round(width * height / 15000)) }, () => ({
+        x: Math.random() * width, y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 24, vy: (Math.random() - 0.5) * 24
+    }));
+    packets = [];
+    draw(0);
 }
 
-function drawRain(seconds) {
+function line(a, b, alpha) {
+    ctx.strokeStyle = `rgba(255,255,255,${alpha})`;
+    ctx.beginPath();
+    ctx.moveTo(a.x, a.y);
+    ctx.lineTo(b.x, b.y);
+    ctx.stroke();
+}
+
+function draw(dt) {
     ctx.clearRect(0, 0, width, height);
-    ctx.font = `${FONT_SIZE}px monospace`;
-    ctx.textBaseline = "top";
+    const links = [];
 
-    drops.forEach((drop, index) => {
-        drop.y += drop.speed * seconds;
-        /* snap to rows so digits change in place, like a terminal */
-        const head = Math.floor(drop.y / FONT_SIZE) * FONT_SIZE;
-        const length = drop.chars.length;
+    nodes.forEach((a, i) => {
+        a.x += a.vx * dt;
+        a.y += a.vy * dt;
+        if (a.x < 0 || a.x > width) a.vx *= -1;
+        if (a.y < 0 || a.y > height) a.vy *= -1;
 
-        for (let i = 0; i < length; i++) {
-            if (seconds && (i === 0 || Math.random() < CHANGE_CHANCE)) {
-                drop.chars[i] = bit();
+        for (let j = i + 1; j < nodes.length; j++) {
+            const b = nodes[j];
+            const d = Math.hypot(a.x - b.x, a.y - b.y);
+            if (d < REACH) {
+                line(a, b, 0.22 * (1 - d / REACH));
+                links.push([a, b]);
             }
-            const y = head - i * FONT_SIZE;
-            if (y < -FONT_SIZE || y > height) continue;
-            ctx.fillStyle = i === 0 ? "#ffffff" : "#e1d4fa";
-            ctx.globalAlpha = i === 0 ? 1 : 0.75 * (1 - i / length);
-            ctx.fillText(drop.chars[i], drop.column * COLUMN_GAP, y);
         }
-
-        if (head - length * FONT_SIZE > height) {
-            drops[index] = newDrop(drop.column, false);
-        }
+        if (mouse && Math.hypot(a.x - mouse.x, a.y - mouse.y) < 200) line(a, mouse, 0.35);
+        ctx.fillStyle = "rgba(255,255,255,0.55)";
+        ctx.fillRect(a.x - 1.5, a.y - 1.5, 3, 3);
     });
-    ctx.globalAlpha = 1;
+
+    if (links.length && packets.length < 14 && Math.random() < dt * 8) {
+        const [from, to] = links[Math.floor(Math.random() * links.length)];
+        packets.push({ from, to, t: 0 });
+    }
+    ctx.fillStyle = "#fff";
+    packets = packets.filter(p => (p.t += dt * 1.4) < 1);
+    packets.forEach(p => ctx.fillRect(
+        p.from.x + (p.to.x - p.from.x) * p.t - 2.5,
+        p.from.y + (p.to.y - p.from.y) * p.t - 2.5, 5, 5));
 }
 
-let frame = null;
-let lastTime = 0;
-
-function animateRain(time) {
-    frame = requestAnimationFrame(animateRain);
-    const elapsed = time - lastTime;
-    if (elapsed < 40) return;
-    lastTime = time;
-    drawRain(Math.min(elapsed, 100) / 1000);
+let last = null;
+function loop(time) {
+    if (last !== null) draw(Math.min(time - last, 50) / 1000);
+    last = time;
+    requestAnimationFrame(loop);
 }
-
-resizeCanvas();
-
-let lastWidth = width;
+setup();
+let oldWidth = width;
 window.addEventListener("resize", () => {
-    /* ignore height-only changes from mobile address bars */
-    if (window.innerWidth === lastWidth && Math.abs(window.innerHeight - height) < 120) return;
-    lastWidth = window.innerWidth;
-    resizeCanvas();
+    if (window.innerWidth !== oldWidth) { oldWidth = window.innerWidth; setup(); }
 });
+window.addEventListener("pointermove", e => { if (e.pointerType === "mouse") mouse = { x: e.clientX, y: e.clientY }; });
+document.documentElement.addEventListener("pointerleave", () => { mouse = null; });
+if (!still) requestAnimationFrame(loop);
 
-if (!reduceMotion) frame = requestAnimationFrame(animateRain);
+/* ===== INTERACTIVE TERMINAL ===== */
+const screen = $("screen"), input = $("input");
+const COMMANDS = {
+    help: "Commands:\n  about     who I am\n  skills    what I work with\n  projects  what I've built\n  journey   my path so far\n  certs     credentials\n  contact   reach me\n  resume    download my resume\n  github    open my GitHub\n  linkedin  open my LinkedIn\n  clear     clear the screen",
+    whoami: "Deepan E: ECE graduate exploring cybersecurity.",
+    about: "Engineer by education, developer through projects,\ncybersecurity enthusiast by direction.\nB.E. ECE, CGPA 8.4/10. Tamil Nadu, India.",
+    skills: "programming : Python, JavaScript, Flask, HTML5, CSS3\nnetworking  : TCP/IP, DNS, ARP, DHCP, Wireshark\nsecurity    : phishing analysis, cryptography, testing\ndatabases   : MySQL, SQL, JSON\ntools       : Linux, Windows, Git, GitHub, VS Code",
+    projects: "1. PHISHIELD   email threat intelligence\n2. Library     Python + MySQL management system\n3. ReiSense    Japanese keigo checker",
+    journey: "2019-2023  B.E. ECE\nNov 2026   Cisco certifications\nNow        cybersecurity & IT infrastructure",
+    certs: "[✓] Python Essentials 1 & 2 (Cisco)\n[✓] Networking Basics (Cisco)\n[✓] JLPT N4",
+    contact: "email    : deepane2804@gmail.com\nlinkedin : linkedin.com/in/deepane\ngithub   : github.com/Deepan-E"
+};
+const SECTIONS = { about: "about", skills: "skills", projects: "projects", journey: "journey", certs: "certifications", contact: "contact" };
+const LINKS = { github: "https://github.com/Deepan-E", linkedin: "https://www.linkedin.com/in/deepane/" };
+const history = [];
+let cursor = 0;
 
-document.addEventListener("visibilitychange", () => {
-    if (reduceMotion) return;
-    cancelAnimationFrame(frame);
-    if (!document.hidden) frame = requestAnimationFrame(animateRain);
-});
-
-
-/* ===== SKILL SOLAR SYSTEM ===== */
-
-const solar = document.getElementById("solar");
-const orbitSvg = document.getElementById("solarOrbits");
-const TILT = 0.62;             /* 1 = top view, 0 = edge view */
-
-/* radius: share of half-width, period: seconds per orbit, start: angle */
-const planets = [
-    { name: "python",   radius: 0.38, period: 11, start: 0.6 },
-    { name: "linux",    radius: 0.52, period: 17, start: 3.5 },
-    { name: "network",  radius: 0.66, period: 24, start: 1.9 },
-    { name: "cloud",    radius: 0.80, period: 32, start: 5.0 },
-    { name: "security", radius: 0.93, period: 42, start: 2.8 }
-].map(planet => ({
-    ...planet,
-    element: solar.querySelector(`.planet-${planet.name}`)
-}));
-
-let orbitTime = 0;
-let previousTime = null;
-
-function placePlanets() {
-    const half = solar.clientWidth / 2;
-    const middle = solar.clientHeight / 2;
-
-    planets.forEach(planet => {
-        const angle = planet.start + (orbitTime / planet.period) * Math.PI * 2;
-        const depth = Math.sin(angle);             /* -1 back, 1 front */
-        const x = half + Math.cos(angle) * planet.radius * half;
-        const y = middle + depth * planet.radius * half * TILT;
-
-        planet.element.style.transform =
-            `translate3d(${x}px, ${y}px, 0) scale(${1 + depth * 0.18})`;
-        planet.element.style.zIndex = depth > 0 ? 4 : 2;   /* sun is 3 */
-    });
+function print(text, cls = "out") {
+    const p = document.createElement("div");
+    p.className = cls;
+    p.textContent = text;            /* never interpreted as HTML */
+    screen.appendChild(p);
+    screen.scrollTop = screen.scrollHeight;
+    return p;
 }
 
-function drawOrbits() {
-    const half = solar.clientWidth / 2;
-    const middle = solar.clientHeight / 2;
-    orbitSvg.innerHTML = planets.map(planet =>
-        `<ellipse cx="${half}" cy="${middle}" rx="${planet.radius * half}" ry="${planet.radius * half * TILT}"/>`
-    ).join("");
-    placePlanets();
-}
+function run(raw) {
+    const cmd = raw.trim().toLowerCase();
+    if (!cmd) return;
+    history.push(cmd);
+    cursor = history.length;
+    if (cmd === "clear") { screen.textContent = ""; return; }
+    print("$ " + cmd, "cmd");
 
-function animatePlanets(time) {
-    if (previousTime !== null) {
-        orbitTime += Math.min(time - previousTime, 100) / 1000;
-        placePlanets();
-    }
-    previousTime = time;
-    requestAnimationFrame(animatePlanets);
-}
-
-drawOrbits();
-window.addEventListener("resize", drawOrbits);
-if (!reduceMotion) requestAnimationFrame(animatePlanets);
-
-
-/* ===== MOBILE NAVIGATION ===== */
-
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
-
-menuToggle.addEventListener(
-    "click",
-    () => {
-
-        const isOpen = navLinks.classList.toggle("open");
-
-        menuToggle.classList.toggle("active", isOpen);
-
-        menuToggle.setAttribute(
-            "aria-expanded",
-            isOpen
-        );
-    }
-);
-
-document.querySelectorAll(
-    ".nav-links a"
-).forEach(link => {
-
-    link.addEventListener(
-        "click",
-        () => {
-
-            navLinks.classList.remove("open");
-
-            menuToggle.classList.remove("active");
-
-            menuToggle.setAttribute(
-                "aria-expanded",
-                "false"
-            );
+    if (Object.hasOwn(LINKS, cmd)) {
+        window.open(LINKS[cmd], "_blank", "noopener");
+        print("opening " + LINKS[cmd]);
+    } else if (cmd === "resume") {
+        const a = document.createElement("a");
+        a.href = "resume.pdf";
+        a.download = "";
+        a.click();
+        print("downloading resume.pdf ...");
+    } else if (Object.hasOwn(COMMANDS, cmd)) {
+        print(COMMANDS[cmd]);
+        if (Object.hasOwn(SECTIONS, cmd)) {
+            const link = document.createElement("a");
+            link.href = "#" + SECTIONS[cmd];
+            link.textContent = "→ open the " + cmd + " section";
+            print("").appendChild(link);
+            screen.scrollTop = screen.scrollHeight;
         }
-    );
-});
+    } else if (cmd.startsWith("sudo")) {
+        print("Nice try. Permission denied.");
+    } else {
+        print("command not found: " + cmd + "  (try 'help')");
+    }
+}
 
-
-document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && navLinks.classList.contains("open")) {
-        menuToggle.click();
-        menuToggle.focus();
+$("form").addEventListener("submit", e => { e.preventDefault(); run(input.value); input.value = ""; });
+document.querySelectorAll("[data-cmd]").forEach(b => b.addEventListener("click", () => run(b.dataset.cmd)));
+input.addEventListener("keydown", e => {
+    if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+        e.preventDefault();
+        cursor = Math.max(0, Math.min(history.length, cursor + (e.key === "ArrowUp" ? -1 : 1)));
+        input.value = history[cursor] || "";
+    } else if (e.key === "Tab" && !e.shiftKey && input.value) {
+        const match = Object.keys({ ...COMMANDS, ...LINKS, resume: 1, clear: 1 }).find(c => c.startsWith(input.value.toLowerCase()));
+        if (match && match !== input.value) { e.preventDefault(); input.value = match; }
     }
 });
 
+const BOOT = ["booting portfolio ...", "[ OK ] loading skills", "[ OK ] mounting projects", "[ OK ] connection secure", "Welcome. Type 'help' or tap a command below."];
+BOOT.forEach((text, i) => still ? print(text) : setTimeout(() => print(text), 350 * i));
 
-/* ===== SCROLL PROGRESS BAR ===== */
-
-const progress = document.getElementById("scrollProgress");
-
-function updateProgress() {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    progress.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+/* ===== DECRYPT EFFECT ON HEADINGS ===== */
+function scramble(el) {
+    const text = el.textContent, glyphs = "01#$%&*<>/\\[]{}";
+    el.setAttribute("aria-label", text);
+    let shown = 0;
+    const timer = setInterval(() => {
+        el.textContent = [...text].map((c, i) => i < shown || c === " " ? c : glyphs[Math.floor(Math.random() * glyphs.length)]).join("");
+        shown += 0.5;
+        if (shown > text.length) { clearInterval(timer); el.textContent = text; }
+    }, 35);
 }
 
-window.addEventListener("scroll", updateProgress, { passive: true });
-updateProgress();
+/* ===== ROTATING ROLE LINE ===== */
+const roles = ["Exploring the world of security.", "Building with Python.", "Learning networks and Linux.", "Curious about how systems work."];
+if (!still) {
+    let r = 0, n = roles[0].length, step = -1;
+    (function type() {
+        n += step;
+        $("role").textContent = roles[r].slice(0, n);
+        let wait = step > 0 ? 55 : 25;
+        if (step > 0 && n === roles[r].length) { step = -1; wait = 2200; }
+        else if (step < 0 && n === 0) { step = 1; r = (r + 1) % roles.length; }
+        setTimeout(type, wait);
+    })();
+}
 
-
-/* ===== CARD SPOTLIGHT ===== */
-
-document.querySelectorAll(
-    ".skill-card, .project-card, .cert-card, .featured-project"
-).forEach(card => {
-    card.addEventListener("pointermove", event => {
-        const box = card.getBoundingClientRect();
-        card.style.setProperty("--mx", `${event.clientX - box.left}px`);
-        card.style.setProperty("--my", `${event.clientY - box.top}px`);
-    });
-});
-
-
-/* ===== SCROLL REVEAL ANIMATION ===== */
-
-const revealElements = document.querySelectorAll(
-    ".reveal"
-);
-
+/* ===== REVEAL, ACTIVE NAV, MENU ===== */
+const show = el => {
+    el.classList.add("visible");
+    const title = el.querySelector("[data-scramble]");
+    if (title && !still) scramble(title);
+};
 if ("IntersectionObserver" in window) {
+    const reveal = new IntersectionObserver(entries => entries.forEach(e => {
+        if (e.isIntersecting) { show(e.target); reveal.unobserve(e.target); }
+    }), { threshold: 0.08 });
+    document.querySelectorAll(".reveal").forEach(el => reveal.observe(el));
 
-    const observer = new IntersectionObserver(
-        (entries, observer) => {
-
-            entries.forEach(entry => {
-
-                if (entry.isIntersecting) {
-
-                    entry.target.classList.add(
-                        "visible"
-                    );
-
-                    observer.unobserve(
-                        entry.target
-                    );
-                }
-            });
-
-        },
-        {
-            threshold: 0.08
-        }
-    );
-
-    revealElements.forEach(element => {
-
-        observer.observe(element);
-
-    });
-
+    const spy = new IntersectionObserver(entries => entries.forEach(e => {
+        if (e.isIntersecting) document.querySelectorAll(".links a").forEach(a =>
+            a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
+    }), { rootMargin: "-25% 0px -65% 0px" });
+    document.querySelectorAll("main section[id]").forEach(s => spy.observe(s));
 } else {
-
-    revealElements.forEach(element => {
-
-        element.classList.add("visible");
-
-    });
-
+    document.querySelectorAll(".reveal").forEach(show);
 }
+if (!still) scramble(document.querySelector("h1"));
 
+const menu = $("menu"), links = $("links");
+function setMenu(open) { links.classList.toggle("open", open); menu.setAttribute("aria-expanded", open); }
+menu.addEventListener("click", () => setMenu(!links.classList.contains("open")));
+links.addEventListener("click", () => setMenu(false));
+document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
 
-/* ===== ACTIVE NAVIGATION ===== */
-
-const sections = document.querySelectorAll(
-    "main section[id]"
-);
-
-const navigationLinks = document.querySelectorAll(
-    ".nav-links a"
-);
-
-if ("IntersectionObserver" in window) {
-
-    const sectionObserver = new IntersectionObserver(
-        entries => {
-
-            entries.forEach(entry => {
-
-                if (entry.isIntersecting) {
-
-                    navigationLinks.forEach(link => {
-
-                        link.classList.remove("active");
-
-                        if (
-                            link.getAttribute("href") ===
-                            `#${entry.target.id}`
-                        ) {
-
-                            link.classList.add("active");
-
-                        }
-                    });
-                }
-
-            });
-
-        },
-        {
-            rootMargin: "-25% 0px -65% 0px"
-        }
-    );
-
-    sections.forEach(section => {
-
-        sectionObserver.observe(section);
-
-    });
-}
-
-
-/* ===== AUTOMATIC FOOTER YEAR ===== */
-
-document.getElementById("year").textContent =
-    new Date().getFullYear();
-
-
-/* ===== CONSOLE MESSAGE ===== */
-
-console.log(
-    "%cDEEPAN E | PORTFOLIO",
-    "color:#c084fc;font-size:20px;font-weight:bold;"
-);
-
-console.log(
-    "%cCuriosity is the beginning of security.",
-    "color:#a49bb5;font-size:12px;"
-);
+$("year").textContent = new Date().getFullYear();

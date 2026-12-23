@@ -1,1000 +1,131 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script>document.documentElement.classList.add("js")</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Deepan E | Cybersecurity & IT Portfolio</title>
-
     <meta name="description" content="Deepan E's professional portfolio. Electronics and Communication Engineering graduate exploring cybersecurity, networking, Python, Linux, and cloud technologies.">
-
-    <meta name="theme-color" content="#05030a">
-
-    <link rel="stylesheet" href="style.css">
-
+    <meta name="theme-color" content="#000000">
+    <script>document.documentElement.classList.add("js")</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+    <canvas id="network" aria-hidden="true"></canvas>
 
-    <!-- Animated Binary Background -->
-    <canvas id="matrix" aria-hidden="true"></canvas>
-    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-
-    <!-- Background Effects -->
-    <div class="ambient ambient-one"></div>
-    <div class="ambient ambient-two"></div>
-
-    <!-- Navigation -->
-    <header class="header">
-        <nav class="navbar container">
-
-            <a href="#home" class="logo">
-                DE<span>.</span>
-            </a>
-
-            <button class="menu-toggle" id="menuToggle"
-                    aria-label="Toggle navigation"
-                    aria-expanded="false">
-                <span></span>
-                <span></span>
-            </button>
-
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#journey">Journey</a></li>
-                <li><a href="#certifications">Certificates</a></li>
-                <li><a href="#contact" class="nav-contact">Contact ↗</a></li>
-            </ul>
-
+    <header class="top">
+        <nav class="wrap bar">
+            <a href="#home" class="logo">deepan_e<span class="cursor">█</span></a>
+            <button id="menu" class="menu" aria-expanded="false" aria-controls="links">[ menu ]</button>
+            <ul id="links" class="links"><li><a href="#about">about</a></li><li><a href="#skills">skills</a></li><li><a href="#projects">projects</a></li><li><a href="#journey">journey</a></li><li><a href="#certifications">certs</a></li><li><a href="#contact">contact</a></li></ul>
         </nav>
     </header>
 
-    <main>
-
-        <!-- ================= HERO ================= -->
-
-        <section id="home" class="hero container">
-
-            <div class="hero-content reveal">
-
-                <div class="availability">
-                    <span class="availability-dot"></span>
-                    OPEN TO IT & CYBERSECURITY OPPORTUNITIES
-                </div>
-
-                <p class="terminal-line">
-                    <span class="terminal-user">deepan@portfolio</span>
-                    <span class="terminal-symbol">:</span>
-                    <span class="terminal-path">~</span>
-                    <span class="terminal-symbol">$</span>
-                    <span class="typed">whoami</span><span class="caret" aria-hidden="true"></span>
+    <main class="wrap">
+        <section id="home" class="hero">
+            <div class="intro">
+                <p class="status"><span class="dot"></span> open to IT &amp; cybersecurity opportunities</p>
+                <h1 data-scramble>DEEPAN E</h1>
+                <p class="role">&gt; <span id="role">Exploring the world of security.</span><span class="cursor">█</span></p>
+                <p class="lead">Electronics &amp; Communication Engineering graduate building practical skills in Cybersecurity, Networking, Linux, and Software Development. Curious about systems. Always learning.</p>
+                <p class="actions">
+                    <a class="btn solid" href="#projects">./view_projects</a>
+                    <a class="btn" href="resume.pdf" download>resume.pdf ↓</a>
                 </p>
-
-                <h1>
-                    Deepan E<span class="hero-period">.</span>
-                    <br>
-                    <span class="hero-gradient">
-                        Exploring the
-                        <br>
-                        world of security.
-                    </span>
-                </h1>
-
-                <p class="hero-description">
-                    Electronics & Communication Engineering graduate
-                    building practical skills in Cybersecurity,
-                    Networking, Linux, and Software Development.
-                    Curious about systems. Driven by problem-solving.
+                <p class="socials">
+                    <a href="https://github.com/Deepan-E" target="_blank" rel="noopener noreferrer">github ↗</a>
+                    <a href="https://www.linkedin.com/in/deepane/" target="_blank" rel="noopener noreferrer">linkedin ↗</a>
+                    <a href="mailto:deepane2804@gmail.com">email ↗</a>
                 </p>
-
-                <div class="hero-actions">
-
-                    <a href="#projects" class="button button-primary">
-                        Explore My Projects
-                        <span>↗</span>
-                    </a>
-
-                    <a href="resume.pdf" download class="button button-outline">
-                        Download Resume
-                        <span>↓</span>
-                    </a>
-
-                </div>
-
-                <div class="social-links">
-
-                    <a href="https://github.com/Deepan-E"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        GitHub ↗
-                    </a>
-
-                    <span class="social-divider">/</span>
-
-                    <a href="https://www.linkedin.com/in/deepane/"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        LinkedIn ↗
-                    </a>
-
-                    <span class="social-divider">/</span>
-
-                    <a href="mailto:deepane2804@gmail.com">
-                        Email ↗
-                    </a>
-
-                </div>
-
             </div>
 
-            <!-- Hero Visual -->
-
-            <div class="hero-visual reveal">
-
-                <div class="solar" id="solar" role="img"
-                     aria-label="Solar system of skills: Python, Linux, Networking, Cloud and Security orbiting DE">
-                    <svg class="solar-orbits" id="solarOrbits" aria-hidden="true"></svg>
-                    <div class="sun"><span>DE</span></div>
-                    <div class="planet planet-python"><span class="planet-body"></span><span class="planet-name">Python</span></div>
-                    <div class="planet planet-linux"><span class="planet-body"></span><span class="planet-name">Linux</span></div>
-                    <div class="planet planet-network"><span class="planet-body"></span><span class="planet-name">Networking</span></div>
-                    <div class="planet planet-cloud"><span class="planet-body"></span><span class="planet-name">Cloud</span></div>
-                    <div class="planet planet-security"><span class="planet-body"></span><span class="planet-name">Security</span></div>
-                </div>
-
-                <p class="core-title">SYSTEM EXPLORER</p>
-                <p class="core-subtitle">Learning • Building • Securing</p>
-
+            <div class="win terminal" id="terminal">
+                <div class="win-bar"><span>deepan@portfolio: ~</span><i aria-hidden="true">─ □ ×</i></div>
+                <div class="screen" id="screen" role="log" aria-live="polite"></div>
+                <form id="form" class="line" autocomplete="off">
+                    <label for="input">$</label>
+                    <input id="input" type="text" placeholder="type 'help' and press Enter" spellcheck="false" autocapitalize="off" aria-label="Terminal command">
+                </form>
+                <div class="chips"><button type="button" data-cmd="help">help</button><button type="button" data-cmd="about">about</button><button type="button" data-cmd="skills">skills</button><button type="button" data-cmd="projects">projects</button><button type="button" data-cmd="contact">contact</button><button type="button" data-cmd="resume">resume</button></div>
             </div>
-
-            <div class="hero-bottom">
-                <span>SCROLL TO EXPLORE</span>
-                <span class="scroll-arrow">↓</span>
-                <span class="hero-location">TAMIL NADU, INDIA</span>
-            </div>
-
         </section>
 
-        <!-- ================= QUICK STATS ================= -->
+        <div class="ticker" aria-hidden="true"><div>PYTHON // LINUX // NETWORKING // CYBERSECURITY // MYSQL // FLASK // WIRESHARK // GIT // CLOUD // PYTHON // LINUX // NETWORKING // CYBERSECURITY // MYSQL // FLASK // WIRESHARK // GIT // CLOUD // PYTHON // LINUX // NETWORKING // CYBERSECURITY // MYSQL // FLASK // WIRESHARK // GIT // CLOUD // PYTHON // LINUX // NETWORKING // CYBERSECURITY // MYSQL // FLASK // WIRESHARK // GIT // CLOUD // </div></div>
 
-        <section class="stats container reveal">
+        <ul class="stats reveal">
+            <li><b data-count="3">3</b><span>projects built</span></li>
+            <li><b data-count="8.4">8.4</b><span>engineering CGPA / 10</span></li>
+            <li><b>N4</b><span>Japanese certified</span></li>
+            <li><b>∞</b><span>curiosity to learn</span></li>
+        </ul>
 
-            <div class="stat-item">
-                <span class="stat-number">03</span>
-                <span class="stat-label">PROJECTS BUILT</span>
+        <section id="about">
+            <header class="sec-head reveal">
+                <p class="prompt"><span>deepan@portfolio:~$</span> cat about.md</p>
+                <h2 data-scramble>About me</h2>
+            </header>
+            <div class="two">
+                <div class="prose reveal">
+                    <p class="big">I'm an engineer by education, a developer through projects, and a cybersecurity enthusiast by direction.</p>
+                    <p>I graduated with a B.E. in Electronics and Communication Engineering from Prathyusha Engineering College, achieving a CGPA of 8.4/10.</p>
+                    <p>My technical journey spans Python development, relational database design, networking, Linux, web technologies, and cybersecurity. I enjoy exploring how systems function, how applications handle data, and how security can be integrated into their design.</p>
+                    <p>Rather than stopping at theory, I build applications, test their behavior, investigate weaknesses, and document what I learn. I'm continuously expanding my practical knowledge and preparing for opportunities in IT and cybersecurity.</p>
+                    <blockquote># Understand the system.<br># Question the assumptions.<br># Learn through practice.</blockquote>
+                </div>
+                <article class="win  reveal"><div class="win-bar"><span>profile.json</span><i aria-hidden="true">─ □ ×</i></div><div class="win-body"><dl><dt>"name"</dt><dd>Deepan E</dd><dt>"role"</dt><dd>Engineering Graduate</dd><dt>"education"</dt><dd>B.E. Electronics &amp; Communication</dd><dt>"interests"</dt><dd>Cybersecurity · IT · Development</dd><dt>"location"</dt><dd>Tamil Nadu, India</dd><dt>"languages"</dt><dd>English · Tamil · Telugu · Japanese</dd><dt>"traits"</dt><dd>Curious · Continuous learner</dd></dl></div></article>
             </div>
-
-            <div class="stat-item">
-                <span class="stat-number">8.4</span>
-                <span class="stat-label">ENGINEERING CGPA / 10</span>
-            </div>
-
-            <div class="stat-item">
-                <span class="stat-number">N4</span>
-                <span class="stat-label">JAPANESE CERTIFIED</span>
-            </div>
-
-            <div class="stat-item">
-                <span class="stat-number">∞</span>
-                <span class="stat-label">CURIOSITY TO LEARN</span>
-            </div>
-
         </section>
 
-        <!-- ================= ABOUT ================= -->
-
-        <section id="about" class="section container">
-
-            <div class="section-heading reveal">
-
-                <p class="section-label">
-                    <span>01</span> / ABOUT ME
-                </p>
-
-                <h2>
-                    Beyond the degree.
-                    <br>
-                    <span>Into the digital world.</span>
-                </h2>
-
-            </div>
-
-            <div class="about-grid">
-
-                <div class="about-main reveal">
-
-                    <p class="about-lead">
-                        I'm an engineer by education, a developer
-                        through projects, and a cybersecurity
-                        enthusiast by direction.
-                    </p>
-
-                    <p>
-                        I graduated with a B.E. in Electronics and
-                        Communication Engineering from Prathyusha
-                        Engineering College, achieving a CGPA of 8.4/10.
-                    </p>
-
-                    <p>
-                        My technical journey spans Python development,
-                        relational database design, networking,
-                        Linux, web technologies, and cybersecurity.
-                        I enjoy exploring how systems function,
-                        how applications handle data, and how
-                        security can be integrated into their design.
-                    </p>
-
-                    <p>
-                        Rather than stopping at theory, I build
-                        applications, test their behavior, investigate
-                        weaknesses, and document what I learn.
-                        I'm continuously expanding my practical
-                        knowledge and preparing for opportunities
-                        in IT and cybersecurity.
-                    </p>
-
-                    <div class="about-quote">
-                        <span class="quote-mark">"</span>
-                        Understand the system.
-                        <br>
-                        Question the assumptions.
-                        <br>
-                        Build something meaningful.
-                    </div>
-
-                </div>
-
-                <div class="about-side reveal">
-
-                    <div class="profile-card">
-
-                        <div class="profile-top">
-                            <div class="profile-avatar">DE</div>
-
-                            <div>
-                                <h3>Deepan E</h3>
-                                <p>Engineering Graduate</p>
-                            </div>
-                        </div>
-
-                        <div class="profile-line"></div>
-
-                        <div class="profile-detail">
-                            <span>EDUCATION</span>
-                            <strong>B.E. Electronics & Communication</strong>
-                        </div>
-
-                        <div class="profile-detail">
-                            <span>INTERESTS</span>
-                            <strong>Cybersecurity · IT · Development</strong>
-                        </div>
-
-                        <div class="profile-detail">
-                            <span>LOCATION</span>
-                            <strong>Tamil Nadu, India</strong>
-                        </div>
-
-                        <div class="profile-detail">
-                            <span>LANGUAGES</span>
-                            <strong>English · Tamil · Telugu · Japanese</strong>
-                        </div>
-
-                        <div class="profile-line"></div>
-
-                        <div class="profile-bottom">
-                            <span class="availability-dot"></span>
-                            <span>Always learning something new</span>
-                        </div>
-
-                    </div>
-
-                    <div class="mini-card">
-                        <span class="mini-icon">⌁</span>
-                        <div>
-                            <strong>Problem Solver</strong>
-                            <p>Analyze. Understand. Implement.</p>
-                        </div>
-                    </div>
-
-                    <div class="mini-card">
-                        <span class="mini-icon">◈</span>
-                        <div>
-                            <strong>Continuous Learner</strong>
-                            <p>Knowledge through practice.</p>
-                        </div>
-                    </div>
-
-                </div>
-
-            </div>
-
+        <section id="skills">
+            <header class="sec-head reveal">
+                <p class="prompt"><span>deepan@portfolio:~$</span> ls ~/skills</p>
+                <h2 data-scramble>Technical skills</h2>
+            </header>
+            <div class="grid three"><article class="win skill reveal"><div class="win-bar"><span>~/skills/programming/</span><i aria-hidden="true">─ □ ×</i></div><div class="win-body"><h3>Programming & Development</h3><p>Building applications, automating tasks, and developing web-based tools.</p><ul class="tags"><li>Python</li><li>JavaScript</li><li>Flask</li><li>HTML5</li><li>CSS3</li></ul></div></article><article class="win skill reveal"><div class="win-bar"><span>~/skills/networking/</span><i aria-hidden="true">─ □ ×</i></div><div class="win-body"><h3>Networking & Infrastructure</h3><p>Understanding communication protocols, network architecture, and connectivity.</p><ul class="tags"><li>TCP/IP</li><li>DNS</li><li>ARP</li><li>DHCP</li><li>Wireshark</li></ul></div></article><article class="win skill reveal"><div class="win-bar"><span>~/skills/security/</span><i aria-hidden="true">─ □ ×</i></div><div class="win-body"><h3>Cybersecurity</h3><p>Exploring email threats, application security, access control, and defensive concepts.</p><ul class="tags"><li>Phishing Analysis</li><li>Cryptography</li><li>Security Testing</li><li>Threat Analysis</li></ul></div></article><article class="win skill reveal"><div class="win-bar"><span>~/skills/databases/</span><i aria-hidden="true">─ □ ×</i></div><div class="win-body"><h3>Databases & Data</h3><p>Designing schemas, writing queries, and building reliable database applications.</p><ul class="tags"><li>MySQL</li><li>SQL</li><li>JSON</li><li>Transactions</li><li>Database Design</li></ul></div></article><article class="win skill reveal"><div class="win-bar"><span>~/skills/os-tools/</span><i aria-hidden="true">─ □ ×</i></div><div class="win-body"><h3>Operating Systems & Tools</h3><p>Working with development environments, command-line tools, and version control.</p><ul class="tags"><li>Linux</li><li>Windows</li><li>Git</li><li>GitHub</li><li>VS Code</li></ul></div></article><article class="win skill reveal"><div class="win-bar"><span>~/skills/cloud/</span><i aria-hidden="true">─ □ ×</i></div><div class="win-body"><h3>Cloud & Storage</h3><p>Building a foundation in cloud infrastructure, storage systems, and remote hosting.</p><ul class="tags"><li>Cloud Fundamentals</li><li>Object Storage</li><li>Block Storage</li><li>Remote Hosting</li></ul></div></article></div>
         </section>
 
-        <!-- ================= SKILLS ================= -->
-
-        <section id="skills" class="section container">
-
-            <div class="section-heading reveal">
-
-                <p class="section-label">
-                    <span>02</span> / TECHNICAL SKILLS
-                </p>
-
-                <h2>
-                    Tools I use.
-                    <br>
-                    <span>Systems I explore.</span>
-                </h2>
-
-                <p class="section-description">
-                    A growing technical foundation across programming,
-                    infrastructure, databases, and security.
-                </p>
-
-            </div>
-
-            <div class="skills-grid">
-
-                <article class="skill-card reveal">
-
-                    <div class="skill-card-top">
-                        <span class="skill-icon">⌘</span>
-                        <span class="skill-index">01</span>
-                    </div>
-
-                    <h3>Programming & Development</h3>
-
-                    <p>
-                        Building applications, automating tasks,
-                        and developing web-based tools.
-                    </p>
-
-                    <div class="skill-tags">
-                        <span>Python</span>
-                        <span>JavaScript</span>
-                        <span>Flask</span>
-                        <span>HTML5</span>
-                        <span>CSS3</span>
-                    </div>
-
-                </article>
-
-                <article class="skill-card reveal">
-
-                    <div class="skill-card-top">
-                        <span class="skill-icon">⌁</span>
-                        <span class="skill-index">02</span>
-                    </div>
-
-                    <h3>Networking & Infrastructure</h3>
-
-                    <p>
-                        Understanding communication protocols,
-                        network architecture, and connectivity.
-                    </p>
-
-                    <div class="skill-tags">
-                        <span>TCP/IP</span>
-                        <span>DNS</span>
-                        <span>ARP</span>
-                        <span>DHCP</span>
-                        <span>Wireshark</span>
-                    </div>
-
-                </article>
-
-                <article class="skill-card reveal">
-
-                    <div class="skill-card-top">
-                        <span class="skill-icon">◈</span>
-                        <span class="skill-index">03</span>
-                    </div>
-
-                    <h3>Cybersecurity</h3>
-
-                    <p>
-                        Exploring email threats, application
-                        security, access control, and defensive concepts.
-                    </p>
-
-                    <div class="skill-tags">
-                        <span>Phishing Analysis</span>
-                        <span>Cryptography</span>
-                        <span>Security Testing</span>
-                        <span>Threat Analysis</span>
-                    </div>
-
-                </article>
-
-                <article class="skill-card reveal">
-
-                    <div class="skill-card-top">
-                        <span class="skill-icon">▤</span>
-                        <span class="skill-index">04</span>
-                    </div>
-
-                    <h3>Databases & Data</h3>
-
-                    <p>
-                        Designing schemas, writing queries,
-                        and building reliable database applications.
-                    </p>
-
-                    <div class="skill-tags">
-                        <span>MySQL</span>
-                        <span>SQL</span>
-                        <span>JSON</span>
-                        <span>Transactions</span>
-                        <span>Database Design</span>
-                    </div>
-
-                </article>
-
-                <article class="skill-card reveal">
-
-                    <div class="skill-card-top">
-                        <span class="skill-icon">⌬</span>
-                        <span class="skill-index">05</span>
-                    </div>
-
-                    <h3>Operating Systems & Tools</h3>
-
-                    <p>
-                        Working with development environments,
-                        command-line tools, and version control.
-                    </p>
-
-                    <div class="skill-tags">
-                        <span>Linux</span>
-                        <span>Windows</span>
-                        <span>Git</span>
-                        <span>GitHub</span>
-                        <span>VS Code</span>
-                    </div>
-
-                </article>
-
-                <article class="skill-card reveal">
-
-                    <div class="skill-card-top">
-                        <span class="skill-icon">☁</span>
-                        <span class="skill-index">06</span>
-                    </div>
-
-                    <h3>Cloud & Storage</h3>
-
-                    <p>
-                        Building a foundation in cloud infrastructure,
-                        storage systems, and remote hosting.
-                    </p>
-
-                    <div class="skill-tags">
-                        <span>Cloud Fundamentals</span>
-                        <span>Object Storage</span>
-                        <span>Block Storage</span>
-                        <span>Remote Hosting</span>
-                    </div>
-
-                </article>
-
-            </div>
-
+        <section id="projects">
+            <header class="sec-head reveal">
+                <p class="prompt"><span>deepan@portfolio:~$</span> ls -l ~/projects</p>
+                <h2 data-scramble>Projects</h2>
+            </header>
+            <div class="grid two-up"><article class="win project featured reveal"><div class="win-bar"><span>repo: Phishield</span><i aria-hidden="true">─ □ ×</i></div><div class="win-body"><p class="dim">[01/03] Email Threat Intelligence Platform</p><h3>PHISHIELD</h3><p>An offline-first phishing analysis platform that evaluates suspicious emails using explainable detection rules and weighted risk scoring. It examines sender mismatches, lookalike domains, deceptive links, and email authentication results.</p>
+        <ul class="checks"><li>Explainable risk scoring</li><li>Gmail OAuth monitoring</li><li>Campaign correlation</li><li>PDF investigation reports</li><li>Automated testing</li></ul><ul class="tags"><li>Python</li><li>Flask</li><li>MySQL</li><li>pytest</li><li>OAuth 2.0</li></ul>
+        <a class="btn" href="https://github.com/Deepan-E/Phishield" target="_blank" rel="noopener noreferrer">git clone / view ↗</a></div></article><article class="win project reveal"><div class="win-bar"><span>repo: library-management-system</span><i aria-hidden="true">─ □ ×</i></div><div class="win-body"><p class="dim">[02/03] Database application</p><h3>Library Management System</h3><p>A Python and MySQL application for managing books, members, loans, returns, and fines through role-based access.</p>
+        <ul class="checks"><li>Role-based login</li><li>Transactional issue & return</li><li>SQL injection test cases</li><li>Reports & fine calculation</li></ul><ul class="tags"><li>Python</li><li>MySQL</li><li>SQL</li></ul>
+        <a class="btn" href="https://github.com/Deepan-E/library-management-system" target="_blank" rel="noopener noreferrer">git clone / view ↗</a></div></article><article class="win project reveal"><div class="win-bar"><span>repo: ReiSense</span><i aria-hidden="true">─ □ ×</i></div><div class="win-body"><p class="dim">[03/03] Japanese keigo checker</p><h3>ReiSense</h3><p>A rule-based tool that reviews Japanese business emails and identifies politeness, register, and honorific usage errors.</p>
+        <ul class="checks"><li>Recipient-context checking</li><li>Honorific & humble form analysis</li><li>Suggested corrected phrasing</li><li>English & Japanese explanations</li></ul><ul class="tags"><li>Python</li><li>JavaScript</li><li>HTML</li><li>JSON</li></ul>
+        <a class="btn" href="https://github.com/Deepan-E/ReiSense" target="_blank" rel="noopener noreferrer">git clone / view ↗</a></div></article></div>
         </section>
 
-        <!-- ================= PROJECTS ================= -->
-
-        <section id="projects" class="section container">
-
-            <div class="section-heading reveal">
-
-                <p class="section-label">
-                    <span>03</span> / PROJECT SHOWCASE
-                </p>
-
-                <h2>
-                    Ideas turned into
-                    <br>
-                    <span>working projects.</span>
-                </h2>
-
-                <p class="section-description">
-                    Practical development, security-focused thinking,
-                    and problem-solving through implementation.
-                </p>
-
-            </div>
-
-            <!-- Featured Project -->
-
-            <article class="featured-project reveal">
-
-                <div class="featured-project-visual">
-
-                    <div class="visual-window">
-
-                        <div class="window-header">
-                            <span></span>
-                            <span></span>
-                            <span></span>
-                            <p>phishield / threat-analysis</p>
-                        </div>
-
-                        <div class="terminal-content">
-
-                            <p class="code-muted">$ phishield analyze email.eml</p>
-
-                            <p class="code-purple">[+] Parsing message headers...</p>
-                            <p class="code-purple">[+] Inspecting sender identity...</p>
-                            <p class="code-purple">[+] Evaluating deceptive links...</p>
-                            <p class="code-purple">[+] Checking authentication signals...</p>
-
-                            <div class="code-divider"></div>
-
-                            <p class="code-white">THREAT ANALYSIS COMPLETE</p>
-
-                            <p class="code-muted">Evidence-based risk assessment</p>
-
-                            <div class="code-status">
-                                <span class="availability-dot"></span>
-                                EXPLAINABLE DETECTION
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                    <div class="visual-glow"></div>
-
-                </div>
-
-                <div class="featured-project-content">
-
-                    <div class="project-meta">
-                        <span>FEATURED PROJECT</span>
-                        <span>01 / 03</span>
-                    </div>
-
-                    <h3>PHISHIELD</h3>
-
-                    <p class="featured-subtitle">
-                        Email Threat Intelligence Platform
-                    </p>
-
-                    <p>
-                        An offline-first phishing analysis platform
-                        that evaluates suspicious emails using
-                        explainable detection rules and weighted
-                        risk scoring.
-                    </p>
-
-                    <p>
-                        It examines sender mismatches, lookalike
-                        domains, deceptive links, and email
-                        authentication results to help investigate
-                        potential threats.
-                    </p>
-
-                    <div class="project-highlights">
-                        <span>✓ Explainable risk scoring</span>
-                        <span>✓ Gmail OAuth monitoring</span>
-                        <span>✓ Campaign correlation</span>
-                        <span>✓ PDF investigation reports</span>
-                        <span>✓ Automated testing</span>
-                    </div>
-
-                    <div class="skill-tags">
-                        <span>Python</span>
-                        <span>Flask</span>
-                        <span>MySQL</span>
-                        <span>pytest</span>
-                        <span>OAuth 2.0</span>
-                    </div>
-
-                    <a href="https://github.com/Deepan-E/Phishield"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="project-link">
-                        Explore on GitHub <span>↗</span>
-                    </a>
-
-                </div>
-
-            </article>
-
-            <!-- Other Projects -->
-
-            <div class="projects-grid">
-
-                <article class="project-card reveal">
-
-                    <div class="project-card-header">
-                        <span class="project-symbol">▤</span>
-                        <span class="project-number">02</span>
-                    </div>
-
-                    <p class="project-category">DATABASE APPLICATION</p>
-
-                    <h3>Library Management System</h3>
-
-                    <p>
-                        A Python and MySQL application for managing
-                        books, members, loans, returns, and fines
-                        through role-based access.
-                    </p>
-
-                    <div class="project-highlights">
-                        <span>✓ Role-based login</span>
-                        <span>✓ Transactional issue & return</span>
-                        <span>✓ SQL injection test cases</span>
-                        <span>✓ Reports & fine calculation</span>
-                    </div>
-
-                    <div class="skill-tags">
-                        <span>Python</span>
-                        <span>MySQL</span>
-                        <span>SQL</span>
-                    </div>
-
-                    <a href="https://github.com/Deepan-E/library-management-system"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="project-link">
-                        Explore on GitHub <span>↗</span>
-                    </a>
-
-                </article>
-
-                <article class="project-card reveal">
-
-                    <div class="project-card-header">
-                        <span class="project-symbol">文</span>
-                        <span class="project-number">03</span>
-                    </div>
-
-                    <p class="project-category">LANGUAGE & WEB TOOL</p>
-
-                    <h3>ReiSense · Japanese Keigo Checker</h3>
-
-                    <p>
-                        A rule-based tool that reviews Japanese
-                        business emails and identifies politeness,
-                        register, and honorific usage errors.
-                    </p>
-
-                    <div class="project-highlights">
-                        <span>✓ Recipient-context checking</span>
-                        <span>✓ Honorific & humble form analysis</span>
-                        <span>✓ Suggested corrected phrasing</span>
-                        <span>✓ English & Japanese explanations</span>
-                    </div>
-
-                    <div class="skill-tags">
-                        <span>Python</span>
-                        <span>JavaScript</span>
-                        <span>HTML</span>
-                        <span>JSON</span>
-                    </div>
-
-                    <a href="https://github.com/Deepan-E/ReiSense"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="project-link">
-                        Explore on GitHub <span>↗</span>
-                    </a>
-
-                </article>
-
-            </div>
-
+        <section id="journey">
+            <header class="sec-head reveal">
+                <p class="prompt"><span>deepan@portfolio:~$</span> git log --journey</p>
+                <h2 data-scramble>My journey</h2>
+            </header>
+            <ol class="log"><li class="reveal"><p class="dim">commit <b>a4f1c9e</b> <span class="ref">(HEAD → learning)</span></p><p class="dim">Date: CURRENT FOCUS</p><h3>Cybersecurity & IT Infrastructure</h3><p>Expanding practical knowledge in Linux, networking, cloud security, system administration, and defensive security through hands-on learning and projects.</p></li><li class="reveal"><p class="dim">commit <b>7d20b3a</b> <span class="ref">(hands-on)</span></p><p class="dim">Date: PROJECT DEVELOPMENT</p><h3>From Concepts to Applications</h3><p>Built projects involving phishing investigation, database applications, authentication, security testing, and web development.</p></li><li class="reveal"><p class="dim">commit <b>3e9a5f1</b> <span class="ref">(cisco-netacad)</span></p><p class="dim">Date: NOVEMBER 2026</p><h3>Technical Certifications</h3><p>Earned Cisco Networking Basics and Python Essentials 1 &amp; 2 certifications, strengthening the foundation in programming and networking.</p></li><li class="reveal"><p class="dim">commit <b>1b6c0d2</b> <span class="ref">(cgpa: 8.4/10)</span></p><p class="dim">Date: 2019 — 2023</p><h3>Engineering Foundation</h3><p>Completed B.E. in Electronics and Communication Engineering at Prathyusha Engineering College.</p></li></ol>
         </section>
 
-        <!-- ================= JOURNEY ================= -->
-
-        <section id="journey" class="section container">
-
-            <div class="section-heading reveal">
-
-                <p class="section-label">
-                    <span>04</span> / MY JOURNEY
-                </p>
-
-                <h2>
-                    The path so far.
-                    <br>
-                    <span>The path ahead.</span>
-                </h2>
-
-            </div>
-
-            <div class="timeline">
-
-                <div class="timeline-item reveal">
-
-                    <div class="timeline-marker"></div>
-
-                    <div class="timeline-content">
-
-                        <span class="timeline-date">2019 — 2023</span>
-
-                        <h3>Engineering Foundation</h3>
-
-                        <p>
-                            Completed B.E. in Electronics and
-                            Communication Engineering at
-                            Prathyusha Engineering College.
-                        </p>
-
-                        <span class="timeline-tag">CGPA 8.4 / 10</span>
-
-                    </div>
-
-                </div>
-
-                <div class="timeline-item reveal">
-
-                    <div class="timeline-marker"></div>
-
-                    <div class="timeline-content">
-
-                        <span class="timeline-date">NOVEMBER 2026</span>
-
-                        <h3>Technical Certifications</h3>
-
-                        <p>
-                            Earned Cisco Networking Basics and
-                            Python Essentials 1 & 2 certifications,
-                            strengthening the foundation in
-                            programming and networking.
-                        </p>
-
-                        <span class="timeline-tag">Cisco Networking Academy</span>
-
-                    </div>
-
-                </div>
-
-                <div class="timeline-item reveal">
-
-                    <div class="timeline-marker"></div>
-
-                    <div class="timeline-content">
-
-                        <span class="timeline-date">PROJECT DEVELOPMENT</span>
-
-                        <h3>From Concepts to Applications</h3>
-
-                        <p>
-                            Built projects involving phishing
-                            investigation, database applications,
-                            authentication, security testing,
-                            and web development.
-                        </p>
-
-                        <span class="timeline-tag">Hands-on Development</span>
-
-                    </div>
-
-                </div>
-
-                <div class="timeline-item reveal">
-
-                    <div class="timeline-marker timeline-marker-active"></div>
-
-                    <div class="timeline-content">
-
-                        <span class="timeline-date">CURRENT FOCUS</span>
-
-                        <h3>Cybersecurity & IT Infrastructure</h3>
-
-                        <p>
-                            Expanding practical knowledge in Linux,
-                            networking, cloud security, system
-                            administration, and defensive security
-                            through hands-on learning and projects.
-                        </p>
-
-                        <span class="timeline-tag">Learning in Progress</span>
-
-                    </div>
-
-                </div>
-
-            </div>
-
+        <section id="certifications">
+            <header class="sec-head reveal">
+                <p class="prompt"><span>deepan@portfolio:~$</span> verify --all credentials</p>
+                <h2 data-scramble>Education & certifications</h2>
+            </header>
+            <ul class="certs"><li class="reveal"><span class="ok">[✓]</span><strong>Python Essentials 1 & 2</strong><span>Cisco Networking Academy</span><span class="dim">Nov 2026</span></li><li class="reveal"><span class="ok">[✓]</span><strong>Networking Basics</strong><span>Cisco Networking Academy</span><span class="dim">Nov 2026</span></li><li class="reveal"><span class="ok">[✓]</span><strong>JLPT N4</strong><span>Japanese Language Proficiency Test</span><span class="dim">Certified</span></li><li class="reveal"><span class="ok">[✓]</span><strong>B.E. ECE</strong><span>Prathyusha Engineering College</span><span class="dim">2019 — 2023</span></li></ul>
         </section>
 
-        <!-- ================= CERTIFICATIONS ================= -->
-
-        <section id="certifications" class="section container">
-
-            <div class="section-heading reveal">
-
-                <p class="section-label">
-                    <span>05</span> / EDUCATION & CERTIFICATIONS
-                </p>
-
-                <h2>
-                    Foundations.
-                    <br>
-                    <span>Credentials.</span>
-                </h2>
-
-            </div>
-
-            <div class="cert-grid">
-
-                <article class="cert-card reveal">
-
-                    <div class="cert-icon">⌘</div>
-
-                    <div>
-                        <span class="cert-type">CISCO NETWORKING ACADEMY</span>
-
-                        <h3>Python Essentials 1 & 2</h3>
-
-                        <p>
-                            Programming fundamentals and
-                            Python development.
-                        </p>
-
-                        <span class="cert-date">NOV 2026</span>
-                    </div>
-
-                </article>
-
-                <article class="cert-card reveal">
-
-                    <div class="cert-icon">⌁</div>
-
-                    <div>
-                        <span class="cert-type">CISCO NETWORKING ACADEMY</span>
-
-                        <h3>Networking Basics</h3>
-
-                        <p>
-                            Networking fundamentals and
-                            communication concepts.
-                        </p>
-
-                        <span class="cert-date">NOV 2026</span>
-                    </div>
-
-                </article>
-
-                <article class="cert-card reveal">
-
-                    <div class="cert-icon">文</div>
-
-                    <div>
-                        <span class="cert-type">LANGUAGE PROFICIENCY</span>
-
-                        <h3>JLPT N4</h3>
-
-                        <p>
-                            Japanese Language Proficiency Test.
-                        </p>
-
-                        <span class="cert-date">CERTIFIED</span>
-                    </div>
-
-                </article>
-
-                <article class="cert-card reveal">
-
-                    <div class="cert-icon">◎</div>
-
-                    <div>
-                        <span class="cert-type">ENGINEERING DEGREE</span>
-
-                        <h3>B.E. ECE</h3>
-
-                        <p>
-                            Prathyusha Engineering College.
-                        </p>
-
-                        <span class="cert-date">2019 — 2023</span>
-                    </div>
-
-                </article>
-
-            </div>
-
+        <section id="contact">
+            <header class="sec-head reveal">
+                <p class="prompt"><span>deepan@portfolio:~$</span> ping deepan</p>
+                <h2 data-scramble>Contact</h2>
+            </header>
+            <article class="win  reveal"><div class="win-bar"><span>new_connection.sh</span><i aria-hidden="true">─ □ ×</i></div><div class="win-body"><p class="big">Let's connect and build something.</p><p>Interested in technology, cybersecurity, collaborative projects, or professional opportunities? I'd be happy to connect.</p><p class="actions"><a class="btn solid" href="mailto:deepane2804@gmail.com">deepane2804@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/deepane/" target="_blank" rel="noopener noreferrer">linkedin ↗</a><a class="btn" href="https://github.com/Deepan-E" target="_blank" rel="noopener noreferrer">github ↗</a></p></div></article>
         </section>
-
-        <!-- ================= CONTACT ================= -->
-
-        <section id="contact" class="section container">
-
-            <div class="contact-panel reveal">
-
-                <div class="contact-orb"></div>
-
-                <div class="contact-content">
-
-                    <p class="section-label">
-                        <span>06</span> / CONTACT
-                    </p>
-
-                    <h2>
-                        Let's connect
-                        <br>
-                        <span>and build something.</span>
-                    </h2>
-
-                    <p>
-                        Interested in technology, cybersecurity,
-                        collaborative projects, or professional
-                        opportunities? I'd be happy to connect.
-                    </p>
-
-                    <a href="mailto:deepane2804@gmail.com"
-                       class="button button-primary">
-                        Get in Touch <span>↗</span>
-                    </a>
-
-                </div>
-
-                <div class="contact-details">
-
-                    <a href="mailto:deepane2804@gmail.com">
-                        <span class="contact-label">EMAIL</span>
-                        <span class="contact-value">deepane2804@gmail.com ↗</span>
-                    </a>
-
-                    <a href="https://github.com/Deepan-E"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        <span class="contact-label">GITHUB</span>
-                        <span class="contact-value">Deepan-E ↗</span>
-                    </a>
-
-                    <a href="https://www.linkedin.com/in/deepane/"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        <span class="contact-label">LINKEDIN</span>
-                        <span class="contact-value">Connect with me ↗</span>
-                    </a>
-
-                </div>
-
-            </div>
-
-        </section>
-
     </main>
 
-    <!-- ================= FOOTER ================= -->
-
-    <footer class="footer">
-
-        <div class="container footer-inner">
-
-            <a href="#home" class="logo">DE<span>.</span></a>
-
-            <p>Designed & Built by Deepan E</p>
-
-            <p class="footer-binary">
-                01000100 01000101
-            </p>
-
-            <p class="footer-copy">
-                © <span id="year"></span> Deepan E
-            </p>
-
-        </div>
-
-    </footer>
-
+    <footer class="wrap foot"><span>Designed &amp; built by Deepan E</span><span>01000100 01000101</span><span>© <span id="year"></span></span></footer>
     <script src="script.js"></script>
-
 </body>
 </html>
